@@ -124,8 +124,8 @@ export default function Home() {
           settled = true;
           window.clearTimeout(timeout);
           engine.set_voice('en-sc');
-          engine.set_rate(136);
-          engine.set_pitch(14);
+          engine.set_rate(122);
+          engine.set_pitch(9);
           engineRef.current = engine;
           resolve(engine);
         });
@@ -184,7 +184,7 @@ export default function Home() {
     });
   }
 
-  function makeDistortionCurve(amount = 34) {
+  function makeDistortionCurve(amount = 48) {
     const samples = 8192;
     const curve = new Float32Array(samples);
     for (let index = 0; index < samples; index += 1) {
@@ -223,25 +223,35 @@ export default function Home() {
     const shadow = context.createBufferSource();
     source.buffer = buffer;
     shadow.buffer = buffer;
-    source.playbackRate.value = 0.82;
-    shadow.playbackRate.value = 0.74;
+    source.playbackRate.value = 0.76;
+    shadow.playbackRate.value = 0.665;
 
     const highpass = context.createBiquadFilter();
     highpass.type = 'highpass';
     highpass.frequency.value = 52;
     const throat = context.createBiquadFilter();
     throat.type = 'peaking';
-    throat.frequency.value = 175;
-    throat.Q.value = 1.1;
-    throat.gain.value = 9;
+    throat.frequency.value = 138;
+    throat.Q.value = 1.05;
+    throat.gain.value = 11;
+    const chest = context.createBiquadFilter();
+    chest.type = 'peaking';
+    chest.frequency.value = 315;
+    chest.Q.value = 1.25;
+    chest.gain.value = 5.5;
     const rasp = context.createBiquadFilter();
     rasp.type = 'peaking';
-    rasp.frequency.value = 760;
-    rasp.Q.value = 1.7;
-    rasp.gain.value = 4.5;
+    rasp.frequency.value = 640;
+    rasp.Q.value = 1.6;
+    rasp.gain.value = 6;
+    const deRobot = context.createBiquadFilter();
+    deRobot.type = 'peaking';
+    deRobot.frequency.value = 1280;
+    deRobot.Q.value = 1.1;
+    deRobot.gain.value = -5.5;
     const lowpass = context.createBiquadFilter();
     lowpass.type = 'lowpass';
-    lowpass.frequency.value = 2850;
+    lowpass.frequency.value = 2250;
     lowpass.Q.value = 0.55;
     const distortion = context.createWaveShaper();
     distortion.curve = makeDistortionCurve();
@@ -251,7 +261,7 @@ export default function Home() {
     const convolver = context.createConvolver();
     convolver.buffer = makeCavernImpulse(context);
     const wet = context.createGain();
-    wet.gain.value = 0.17;
+    wet.gain.value = 0.21;
     const compressor = context.createDynamicsCompressor();
     compressor.threshold.value = -22;
     compressor.knee.value = 18;
@@ -259,31 +269,31 @@ export default function Home() {
     compressor.attack.value = 0.008;
     compressor.release.value = 0.28;
 
-    source.connect(highpass).connect(throat).connect(rasp).connect(lowpass).connect(distortion);
+    source.connect(highpass).connect(throat).connect(chest).connect(rasp).connect(deRobot).connect(lowpass).connect(distortion);
     distortion.connect(dry).connect(compressor);
     distortion.connect(convolver).connect(wet).connect(compressor);
 
     const shadowFilter = context.createBiquadFilter();
     shadowFilter.type = 'lowpass';
-    shadowFilter.frequency.value = 620;
+    shadowFilter.frequency.value = 540;
     const shadowDelay = context.createDelay();
-    shadowDelay.delayTime.value = 0.028;
+    shadowDelay.delayTime.value = 0.021;
     const shadowGain = context.createGain();
-    shadowGain.gain.value = 0.12;
+    shadowGain.gain.value = 0.17;
     shadow.connect(shadowFilter).connect(shadowDelay).connect(shadowGain).connect(compressor);
 
     const rumble = context.createOscillator();
     const rumbleGain = context.createGain();
     rumble.type = 'sawtooth';
-    rumble.frequency.value = 46;
+    rumble.frequency.value = 41;
     rumbleGain.gain.setValueAtTime(0, context.currentTime);
-    rumbleGain.gain.linearRampToValueAtTime(0.012, context.currentTime + 0.09);
+    rumbleGain.gain.linearRampToValueAtTime(0.017, context.currentTime + 0.09);
     compressor.connect(context.destination);
     rumble.connect(rumbleGain).connect(compressor);
 
     const duration = Math.max(buffer.duration / source.playbackRate.value, buffer.duration / shadow.playbackRate.value);
     const startAt = context.currentTime + 0.035;
-    rumbleGain.gain.setValueAtTime(0.012, startAt + Math.max(0, duration - 0.22));
+    rumbleGain.gain.setValueAtTime(0.017, startAt + Math.max(0, duration - 0.22));
     rumbleGain.gain.linearRampToValueAtTime(0, startAt + duration);
     source.start(startAt);
     shadow.start(startAt);
@@ -312,7 +322,12 @@ export default function Home() {
     setVoiceState('loading');
     try {
       const engine = await loadOrcEngine();
-      const samples = await synthesize(engine, output.replace(/[\[\]]/g, ''));
+      const spokenText = output
+        .replace(/[\[\]]/g, '')
+        .split(/\s+/)
+        .map((word, index) => index > 0 && index % 2 === 0 ? `, ${word}` : word)
+        .join(' ');
+      const samples = await synthesize(engine, spokenText);
       playOrcVoice(samples);
     } catch {
       setVoiceState('error');
@@ -369,7 +384,7 @@ export default function Home() {
       <section className="lore-strip" id="lore">
         <div><span className="lore-number">I</span><h2>A Fragmentary Tongue</h2><p>Only a small canon vocabulary survives. Unknown words are rendered as atmospheric reconstructions—not presented as Tolkien-authenticated terms.</p></div>
         <div><span className="lore-number">II</span><h2>Forged for Command</h2><p>Black Speech is agglutinative: roots gather endings into hard, compact orders. This translator preserves known phrases before shaping invented forms.</p></div>
-        <div id="voice"><span className="lore-number">III</span><h2>A Voice Forged Below</h2><p>“Summon orc voice” speaks every translation through an original, on-device creature effect: a guttural throat, broken rasp, doubled growl, and stone-chamber echo. The first summoning takes a moment while the voice awakens.</p></div>
+        <div id="voice"><span className="lore-number">III</span><h2>A Voice Forged Below</h2><p>“Summon orc voice” speaks every translation through an original, on-device war-chief effect: deeper chest resonance, clipped commands, a brutal doubled growl, and stone-chamber echo. The first summoning takes a moment while the voice awakens.</p></div>
       </section>
 
       <footer><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><FlameMark /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
