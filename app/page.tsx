@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 type Direction = 'common' | 'black';
-type VoiceState = 'idle' | 'loading' | 'speaking' | 'error';
 
 const commonToBlack: Record<string, string> = {
   'one ring': 'ash nazg', 'dark lord': 'durbûrz', 'middle earth': 'Ambar-mat',
@@ -65,57 +64,11 @@ function FlameMark() {
 export default function Home() {
   const [direction, setDirection] = useState<Direction>('common');
   const [input, setInput] = useState('One ring to rule them all');
-  const [voiceState, setVoiceState] = useState<VoiceState>('idle');
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioUrlRef = useRef<string | null>(null);
   const output = useMemo(() => translateText(input, direction), [input, direction]);
-
-  useEffect(() => () => stopVoice(), []);
 
   function swapDirection() {
     setDirection((current) => current === 'common' ? 'black' : 'common');
     setInput(output.replace(/^\[|\]$/g, ''));
-  }
-
-  function stopVoice() {
-    audioRef.current?.pause();
-    audioRef.current = null;
-    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
-    audioUrlRef.current = null;
-    setVoiceState('idle');
-  }
-
-  async function speakTranslation() {
-    if (voiceState === 'speaking') {
-      stopVoice();
-      return;
-    }
-    if (!output) return;
-    stopVoice();
-    setVoiceState('loading');
-    try {
-      const response = await fetch('/api/voice', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text: output.replace(/[\[\]]/g, '') }),
-      });
-      if (!response.ok) throw new Error('The war-chief did not answer.');
-
-      const url = URL.createObjectURL(await response.blob());
-      const audio = new Audio(url);
-      audioRef.current = audio;
-      audioUrlRef.current = url;
-      audio.onended = stopVoice;
-      audio.onerror = () => {
-        stopVoice();
-        setVoiceState('error');
-      };
-      await audio.play();
-      setVoiceState('speaking');
-    } catch {
-      stopVoice();
-      setVoiceState('error');
-    }
   }
 
   const inputLabel = direction === 'common' ? 'Common Tongue' : 'Black Speech';
@@ -125,7 +78,7 @@ export default function Home() {
     <main>
       <nav className="topbar" aria-label="Main navigation">
         <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><FlameMark /><span>ASH NAZG</span></a>
-        <div className="nav-links"><a href="#translator">Translator</a><a href="#lore">Lore</a><a href="#voice">Voice</a></div>
+        <div className="nav-links"><a href="#translator">Translator</a><a href="#lore">Lore</a></div>
         <span className="status"><b /> Tongue of Mordor</span>
       </nav>
 
@@ -152,10 +105,6 @@ export default function Home() {
               <span className="rune-watermark" aria-hidden="true">ᚫ</span>
               <p className="translation">{output || 'The shadows await your words…'}</p>
               <div className="output-actions">
-                <button className="speak" onClick={speakTranslation} disabled={!output || voiceState === 'loading'} aria-busy={voiceState === 'loading'}>
-                  <span className={`speaker-icon ${voiceState === 'speaking' ? 'speaker-live' : ''}`} aria-hidden="true">◖)))</span>
-                  {voiceState === 'loading' ? 'Calling the war-chief…' : voiceState === 'speaking' ? 'Silence it' : voiceState === 'error' ? 'Try voice again' : 'Summon war-chief voice'}
-                </button>
                 <button className="copy" onClick={() => navigator.clipboard?.writeText(output)} disabled={!output} aria-label="Copy translation">▢</button>
               </div>
             </div>
@@ -168,7 +117,6 @@ export default function Home() {
       <section className="lore-strip" id="lore">
         <div><span className="lore-number">I</span><h2>A Fragmentary Tongue</h2><p>Only a small canon vocabulary survives. Unknown words are rendered as atmospheric reconstructions—not presented as Tolkien-authenticated terms.</p></div>
         <div><span className="lore-number">II</span><h2>Forged for Command</h2><p>Black Speech is agglutinative: roots gather endings into hard, compact orders. This translator preserves known phrases before shaping invented forms.</p></div>
-        <div id="voice"><span className="lore-number">III</span><h2>A Voice Forged Below</h2><p>“Summon war-chief voice” calls forth an original ElevenLabs performance: gravel-edged, furious, and spoken at a natural pace. Each summoning uses a small amount of your ElevenLabs allowance.</p></div>
       </section>
 
       <footer><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><FlameMark /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
