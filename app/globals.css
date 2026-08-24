@@ -58,6 +58,7 @@ textarea::placeholder { color:#46423d; }
 .speak { border:1px solid #65321f; background:rgba(72,29,16,.42); color:#bd5a32; padding:10px 15px; text-transform:uppercase; letter-spacing:.15em; font:700 8px Arial,sans-serif; cursor:pointer; display:flex; gap:10px; align-items:center; transition:.2s ease; }
 .speak:hover { color:#f28a55; border-color:var(--ember); background:rgba(100,38,16,.55); }
 .speaker-icon { letter-spacing:-2px; font-size:10px; }
+.speaker-live { color:#ff9a61; animation:voice-pulse .72s ease-in-out infinite alternate; }
 .copy { border:0; background:transparent; color:#5a554e; cursor:pointer; font-size:19px; }
 .copy:hover { color:#aca398; }
 .speak:disabled,.copy:disabled { opacity:.35; cursor:default; }
@@ -104,3 +105,8 @@ footer span:last-child { text-align:right; }
 }
 
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+
+@keyframes voice-pulse {
+  from { opacity:.58; text-shadow:0 0 2px rgba(244,122,61,.2); }
+  to { opacity:1; text-shadow:0 0 10px rgba(244,122,61,.85); }
+}
