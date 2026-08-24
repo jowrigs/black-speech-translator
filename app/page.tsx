@@ -82,6 +82,7 @@ export default function Home() {
 
   return (
     <main>
+      <span className="sauron-searchlight" aria-hidden="true" />
       <nav className="topbar" aria-label="Main navigation">
         <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><FlameMark /><span>ASH NAZG</span></a>
         <div className="nav-links"><a href="#translator">Translator</a><a href="#dictionary">Dictionary</a><a href="#faq">FAQ</a></div>
