@@ -5,17 +5,15 @@ import { useMemo, useState } from 'react';
 type Direction = 'common' | 'black';
 
 const commonToBlack: Record<string, string> = {
-  'one ring': 'ash nazg', 'dark lord': 'durbûrz', 'middle earth': 'Ambar-mat',
-  'rule them all': 'durbatulûk', 'find them': 'gimbatul', 'bring them all': 'thrakatulûk',
+  'ring wraiths': 'nazgûl', 'ring wraith': 'nazgûl', 'ringwraiths': 'nazgûl', 'ringwraith': 'nazgûl',
+  'dark tower': 'Lugbúrz', 'orc folk': 'uruk-hai', 'orc people': 'uruk-hai', 'old man': 'sharkû',
+  'one ring': 'ash nazg', 'rule them all': 'durbatulûk', 'seek them': 'gimbatul', 'find them': 'gimbatul', 'bring them all': 'thrakatulûk',
   'bring them': 'thrakatul', 'bind them': 'krimpatul', 'in the darkness': 'burzum-ishi',
-  'one': 'ash', 'ring': 'nazg', 'rings': 'nazg', 'darkness': 'burzum', 'dark': 'búrz',
-  'fire': 'ghâsh', 'tower': 'lug', 'towers': 'lug', 'land': 'hai', 'earth': 'amar',
-  'orc': 'uruk', 'orcs': 'uruk-hai', 'slave': 'snaga', 'slaves': 'snaga-hai',
-  'lord': 'durb', 'master': 'durb', 'eye': 'auga', 'blood': 'glob', 'iron': 'shara',
-  'war': 'búbhosh', 'and': 'agh', 'in': 'ishi', 'all': 'ûk', 'them': 'atul',
-  'you': 'sha', 'your': 'shara', 'no': 'mau', 'yes': 'za', 'come': 'thrak',
-  'go': 'gûl', 'see': 'gimb', 'find': 'gimb', 'bring': 'thrak', 'bind': 'krimp',
-  'rule': 'durb', 'die': 'gur', 'death': 'gurth', 'friend': 'sharkû', 'enemy': 'krag',
+  'one': 'ash', 'ring': 'nazg', 'rings': 'nazg', 'rule': 'durb', 'seek': 'gimb', 'find': 'gimb',
+  'bring': 'thrak', 'and': 'agh', 'dark': 'burz', 'darkness': 'burzum', 'bind': 'krimp', 'in': 'ishi',
+  'orc': 'uruk', 'orcs': 'uruk', 'folk': 'hai', 'people': 'hai', 'wraith': 'gûl', 'wraiths': 'gûl',
+  'spirit': 'gûl', 'spirits': 'gûl', 'tower': 'lug', 'towers': 'lug', 'slave': 'snaga', 'slaves': 'snaga',
+  'troll': 'olog', 'trolls': 'olog', 'fire': 'ghâsh',
 };
 
 const blackToCommon = Object.entries(commonToBlack).reduce<Record<string, string>>(
@@ -28,6 +26,14 @@ const blackToCommon = Object.entries(commonToBlack).reduce<Record<string, string
 );
 
 const samples = ['One ring to rule them all', 'Fire and darkness', 'Bring them all'];
+
+const attestedRoots = [
+  ['ash', 'one'], ['nazg', 'ring'], ['durb', 'rule'], ['gimb', 'seek out, find'],
+  ['thrak', 'bring'], ['agh', 'and'], ['burz', 'dark'], ['burzum', 'darkness'],
+  ['krimp', 'bind'], ['ishi', 'in'], ['uruk', 'orc'], ['hai', 'folk, people'],
+  ['gûl', 'wraith, spirit'], ['lug', 'tower'], ['sharkû', 'old man'], ['snaga', 'slave'],
+  ['olog', 'troll'], ['ghâsh', 'fire'],
+] as const;
 
 function translateText(text: string, direction: Direction) {
   if (!text.trim()) return '';
@@ -78,7 +84,7 @@ export default function Home() {
     <main>
       <nav className="topbar" aria-label="Main navigation">
         <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><FlameMark /><span>ASH NAZG</span></a>
-        <div className="nav-links"><a href="#translator">Translator</a><a href="#lore">Lore</a></div>
+        <div className="nav-links"><a href="#translator">Translator</a><a href="#dictionary">Dictionary</a><a href="#faq">FAQ</a></div>
         <span className="status"><b /> Tongue of Mordor</span>
       </nav>
 
@@ -119,7 +125,38 @@ export default function Home() {
         <div><span className="lore-number">II</span><h2>Forged for Command</h2><p>Black Speech is agglutinative: roots gather endings into hard, compact orders. This translator preserves known phrases before shaping invented forms.</p></div>
       </section>
 
-      <footer><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><FlameMark /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
+      <section className="reference-section" id="dictionary">
+        <div className="section-heading">
+          <span>THE WORDS THAT SURVIVE</span>
+          <h2>Black Speech Dictionary</h2>
+          <p>Eighteen roots attested in Tolkien’s own writing—mainly the One Ring inscription and a handful of names—with their English meaning.</p>
+        </div>
+        <dl className="root-grid">
+          {attestedRoots.map(([root, meaning]) => <div key={root}><dt>{root}</dt><dd>{meaning}</dd></div>)}
+        </dl>
+      </section>
+
+      <section className="reference-section faq-section" id="faq">
+        <div className="section-heading">
+          <span>FROM THE ARCHIVES OF BARAD-DÛR</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div className="faq-list">
+          <details open><summary>What is Black Speech in The Lord of the Rings?</summary><p>Black Speech is the language J.R.R. Tolkien invented for Sauron and his servants in Mordor. Tolkien wrote very little of it—mostly the couplet inscribed on the One Ring, plus a few names like <em>Nazgûl</em> and <em>Lugbúrz</em>.</p></details>
+          <details><summary>How do you say “ring” in Black Speech?</summary><p><strong>Nazg.</strong> It appears twice in the One Ring’s inscription and forms half of <em>Nazgûl</em>: ring + wraith.</p></details>
+          <details><summary>What does the inscription on the One Ring say?</summary><p className="black-speech">Ash nazg durbatulûk, ash nazg gimbatul, ash nazg thrakatulûk agh burzum-ishi krimpatul</p><p>It is the only full sentence of pure Black Speech Tolkien wrote, describing the Ring’s power to rule, seek out, and bind every other Ring of Power in darkness.</p></details>
+          <details><summary>Is this translator historically accurate?</summary><p>Partly. It uses eighteen real, attested Tolkien roots wherever an English word matches one. Everything else is invented deterministically, so the same word always translates the same way—but it is not official canon.</p></details>
+          <details><summary>What does “Nazgûl” mean?</summary><p>It combines <em>nazg</em> (ring) and <em>gûl</em> (wraith or spirit): literally “ring-wraith,” Tolkien’s name for Sauron’s nine Ringwraiths.</p></details>
+          <details><summary>How much of this is real Black Speech?</summary><p>Tolkien wrote almost none of the language down: the One Ring couplet, a few names such as <em>Lugbúrz</em>, <em>Uruk-hai</em>, and <em>Nazgûl</em>, and a corrupted Isengard war-cry that was not true Black Speech. He made it deliberately unpleasant; when Gandalf speaks it at the Council of Elrond, the Elves recoil. Tolkien reportedly used a fan-gifted goblet engraved with the inscription as an ashtray rather than drink from it.</p></details>
+        </div>
+        <blockquote>
+          <p>Ash nazg durbatulûk, ash nazg gimbatul,<br />ash nazg thrakatulûk agh burzum-ishi krimpatul</p>
+          <footer>The one full sentence Tolkien wrote in pure Black Speech—claiming the power to rule, seek out, and bind every other Ring of Power in darkness.</footer>
+        </blockquote>
+        <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented—formed deterministically, so the same word always returns the same result.</p>
+      </section>
+
+      <footer className="site-footer"><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><FlameMark /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
     </main>
   );
 }
