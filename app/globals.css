@@ -7,7 +7,10 @@ body { margin:0; background:var(--coal); color:var(--ash); font-family:Georgia,'
 button,textarea { font:inherit; }
 button,a { -webkit-tap-highlight-color:transparent; }
 button:focus-visible,a:focus-visible,textarea:focus-visible { outline:2px solid var(--ember-bright); outline-offset:3px; }
-main { min-height:100vh; overflow:hidden; background:radial-gradient(circle at 50% 28%,rgba(188,56,20,.08),transparent 31rem),repeating-linear-gradient(102deg,transparent 0 78px,rgba(255,255,255,.007) 79px 80px),#0b0b0a; }
+main { min-height:100vh; overflow:hidden; isolation:isolate; background:radial-gradient(circle at 50% 28%,rgba(188,56,20,.08),transparent 31rem),repeating-linear-gradient(102deg,transparent 0 78px,rgba(255,255,255,.007) 79px 80px),#0b0b0a; }
+main::before,main::after { content:''; position:fixed; inset:-18%; pointer-events:none; z-index:-1; }
+main::before { background:radial-gradient(ellipse at 20% 35%,rgba(142,42,15,.13),transparent 34%),radial-gradient(ellipse at 78% 60%,rgba(82,22,9,.16),transparent 31%); filter:blur(34px); animation:shadow-breathe 18s ease-in-out infinite alternate; }
+main::after { background-image:radial-gradient(circle,rgba(242,101,45,.55) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(189,65,26,.3) 0 1px,transparent 1.6px); background-size:113px 137px,173px 191px; background-position:18px 34px,71px 89px; opacity:.28; animation:embers-rise 24s linear infinite; }
 
 .topbar { height:82px; padding:0 clamp(24px,6vw,92px); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; border-bottom:1px solid #282520; background:rgba(8,8,7,.88); }
 .wordmark { color:#e6ddd0; text-decoration:none; display:flex; align-items:center; gap:13px; font-weight:700; letter-spacing:.18em; font-size:14px; }
@@ -100,4 +103,14 @@ footer span:last-child { text-align:right; }
   footer span:last-child { display:none; }
 }
 
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+
+@keyframes shadow-breathe {
+  from { transform:translate3d(-2%,1%,0) scale(1); opacity:.62; }
+  to { transform:translate3d(3%,-2%,0) scale(1.08); opacity:1; }
+}
+
+@keyframes embers-rise {
+  from { transform:translate3d(0,8%,0); }
+  to { transform:translate3d(-2%,-8%,0); }
+}
