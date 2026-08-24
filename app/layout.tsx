@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ash-nazg-translator.jmsrdd.chatgpt.site'),
   title: 'Ash Nazg — Black Speech Translator',
   description: 'Translate the Common Tongue into the dark language of Mordor, then hear it spoken aloud.',
   openGraph: {
