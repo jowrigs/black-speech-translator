@@ -109,7 +109,6 @@ export default function Home() {
             </div>
 
             <div className="output-panel" aria-live="polite">
-              <span className="rune-watermark" aria-hidden="true">ᚫ</span>
               <p className="translation">{output || 'The shadows await your words…'}</p>
               <div className="output-actions">
                 <button className="copy" onClick={() => navigator.clipboard?.writeText(output)} disabled={!output} aria-label="Copy translation">▢</button>
