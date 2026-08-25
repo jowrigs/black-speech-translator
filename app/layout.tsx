@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ash-nazg-translator.jmsrdd.chatgpt.site'),
+  metadataBase: new URL('https://black-speech.solusfive.dev'),
   title: 'Ash Nazg — Black Speech Translator',
   description: 'Translate the Common Tongue into the dark language of Mordor, then hear it spoken aloud.',
+  icons: { icon: [{ url: '/favicon.png', type: 'image/png', sizes: '32x32' }] },
   openGraph: {
     title: 'Ash Nazg — Black Speech Translator',
     description: 'Inscribe your words. Hear the shadows answer.',
