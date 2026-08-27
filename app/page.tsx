@@ -121,7 +121,7 @@ export default function Home() {
       </section>
 
       <section className="lore-strip" id="lore">
-        <div><span className="lore-number">I</span><h2>A Fragmentary Tongue</h2><p>Only a small canon vocabulary survives. Unknown words are rendered as atmospheric reconstructions—not presented as Tolkien-authenticated terms.</p></div>
+        <div><span className="lore-number">I</span><h2>A Fragmentary Tongue</h2><p>Only a small canon vocabulary survives. Unknown words are rendered as atmospheric reconstructions, not presented as Tolkien-authenticated terms.</p></div>
         <div><span className="lore-number">II</span><h2>Forged for Command</h2><p>Black Speech is agglutinative: roots gather endings into hard, compact orders. This translator preserves known phrases before shaping invented forms.</p></div>
       </section>
 
@@ -129,7 +129,7 @@ export default function Home() {
         <div className="section-heading">
           <span>THE WORDS THAT SURVIVE</span>
           <h2>Black Speech Dictionary</h2>
-          <p>Eighteen roots attested in Tolkien’s own writing—mainly the One Ring inscription and a handful of names—with their English meaning.</p>
+          <p>Eighteen roots attested in Tolkien’s own writing (mainly the One Ring inscription and a handful of names), with their English meaning.</p>
         </div>
         <dl className="root-grid">
           {attestedRoots.map(([root, meaning]) => <div key={root}><dt>{root}</dt><dd>{meaning}</dd></div>)}
@@ -142,18 +142,18 @@ export default function Home() {
           <h2>Frequently Asked Questions</h2>
         </div>
         <div className="faq-list">
-          <details open><summary>What is Black Speech in The Lord of the Rings?</summary><p>Black Speech is the language J.R.R. Tolkien invented for Sauron and his servants in Mordor. Tolkien wrote very little of it—mostly the couplet inscribed on the One Ring, plus a few names like <em>Nazgûl</em> and <em>Lugbúrz</em>.</p></details>
+          <details open><summary>What is Black Speech in The Lord of the Rings?</summary><p>Black Speech is the language J.R.R. Tolkien invented for Sauron and his servants in Mordor. Tolkien wrote very little of it: mostly the couplet inscribed on the One Ring, plus a few names like <em>Nazgûl</em> and <em>Lugbúrz</em>.</p></details>
           <details><summary>How do you say “ring” in Black Speech?</summary><p><strong>Nazg.</strong> It appears twice in the One Ring’s inscription and forms half of <em>Nazgûl</em>: ring + wraith.</p></details>
           <details><summary>What does the inscription on the One Ring say?</summary><p className="black-speech">Ash nazg durbatulûk, ash nazg gimbatul, ash nazg thrakatulûk agh burzum-ishi krimpatul</p><p>It is the only full sentence of pure Black Speech Tolkien wrote, describing the Ring’s power to rule, seek out, and bind every other Ring of Power in darkness.</p></details>
-          <details><summary>Is this translator historically accurate?</summary><p>Partly. It uses eighteen real, attested Tolkien roots wherever an English word matches one. Everything else is invented deterministically, so the same word always translates the same way—but it is not official canon.</p></details>
+          <details><summary>Is this translator historically accurate?</summary><p>Partly. It uses eighteen real, attested Tolkien roots wherever an English word matches one. Everything else is invented deterministically, so the same word always translates the same way, but it is not official canon.</p></details>
           <details><summary>What does “Nazgûl” mean?</summary><p>It combines <em>nazg</em> (ring) and <em>gûl</em> (wraith or spirit): literally “ring-wraith,” Tolkien’s name for Sauron’s nine Ringwraiths.</p></details>
           <details><summary>How much of this is real Black Speech?</summary><p>Tolkien wrote almost none of the language down: the One Ring couplet, a few names such as <em>Lugbúrz</em>, <em>Uruk-hai</em>, and <em>Nazgûl</em>, and a corrupted Isengard war-cry that was not true Black Speech. He made it deliberately unpleasant; when Gandalf speaks it at the Council of Elrond, the Elves recoil. Tolkien reportedly used a fan-gifted goblet engraved with the inscription as an ashtray rather than drink from it.</p></details>
         </div>
         <blockquote>
           <p>Ash nazg durbatulûk, ash nazg gimbatul,<br />ash nazg thrakatulûk agh burzum-ishi krimpatul</p>
-          <footer>The one full sentence Tolkien wrote in pure Black Speech—claiming the power to rule, seek out, and bind every other Ring of Power in darkness.</footer>
+          <footer>The one full sentence Tolkien wrote in pure Black Speech, claiming the power to rule, seek out, and bind every other Ring of Power in darkness.</footer>
         </blockquote>
-        <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented—formed deterministically, so the same word always returns the same result.</p>
+        <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented: formed deterministically, so the same word always returns the same result.</p>
       </section>
 
       <footer className="site-footer"><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><FlameMark /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
