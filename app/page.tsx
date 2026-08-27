@@ -70,11 +70,23 @@ function FlameMark() {
 export default function Home() {
   const [direction, setDirection] = useState<Direction>('common');
   const [input, setInput] = useState('One ring to rule them all');
+  const [copyNotice, setCopyNotice] = useState('');
   const output = useMemo(() => translateText(input, direction), [input, direction]);
 
   function swapDirection() {
     setDirection((current) => current === 'common' ? 'black' : 'common');
     setInput(output.replace(/^\[|\]$/g, ''));
+  }
+
+  async function copyTranslation() {
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(output);
+      setCopyNotice('THE WORDS ARE BOUND');
+    } catch {
+      setCopyNotice('THE SPELL FAILED');
+    }
+    window.setTimeout(() => setCopyNotice(''), 2000);
   }
 
   const inputLabel = direction === 'common' ? 'Common Tongue' : 'Black Speech';
@@ -111,7 +123,8 @@ export default function Home() {
             <div className="output-panel" aria-live="polite">
               <p className="translation">{output || 'The shadows await your words…'}</p>
               <div className="output-actions">
-                <button className="copy" onClick={() => navigator.clipboard?.writeText(output)} disabled={!output} aria-label="Copy translation">Copy</button>
+                <span className="copy-notice" role="status" aria-live="polite">{copyNotice}</span>
+                <button className="copy" onClick={copyTranslation} disabled={!output} aria-label="Copy translation">Copy</button>
               </div>
             </div>
           </div>
