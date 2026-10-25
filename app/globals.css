@@ -7,15 +7,11 @@ body { margin:0; background:var(--coal); color:var(--ash); font-family:Georgia,'
 button,textarea { font:inherit; }
 button,a { -webkit-tap-highlight-color:transparent; }
 button:focus-visible,a:focus-visible,textarea:focus-visible { outline:2px solid var(--ember-bright); outline-offset:3px; }
-main { min-height:100vh; overflow:hidden; isolation:isolate; background:linear-gradient(rgba(5,5,4,.34),rgba(7,6,5,.7)),url('/mordor-background.webp') 50% 0/cover no-repeat fixed,#0b0b0a; }
+main { min-height:100vh; overflow:hidden; isolation:isolate; background:linear-gradient(rgba(5,5,4,.34),rgba(7,6,5,.7)),url('/mordor-nazgul-background.webp') 50% 0/cover no-repeat fixed,#0b0b0a; }
 main::before,main::after { content:''; position:fixed; pointer-events:none; z-index:-1; }
 main::before { inset:0; background:radial-gradient(circle at 76% 14%,rgba(255,86,22,.27),transparent 5.5rem); mix-blend-mode:screen; animation:eye-watch 2.8s ease-in-out infinite alternate; }
 main::after { inset:-18%; background-image:radial-gradient(circle,rgba(242,101,45,.6) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(189,65,26,.34) 0 1px,transparent 1.6px); background-size:113px 137px,173px 191px; background-position:18px 34px,71px 89px; opacity:.3; animation:embers-rise 24s linear infinite; }
 .sauron-searchlight { position:fixed; right:24%; top:13.5%; width:min(72vw,980px); height:26vh; transform:translateY(-50%) rotate(-8deg); transform-origin:100% 50%; background:radial-gradient(ellipse at 100% 50%,rgba(255,132,67,.34),rgba(192,60,20,.12) 24%,transparent 72%); filter:blur(18px); mix-blend-mode:screen; opacity:.32; pointer-events:none; z-index:-1; animation:sauron-search 8.5s ease-in-out infinite alternate; }
-.nazgul-flight { position:fixed; top:98px; left:0; width:clamp(84px,10vw,150px); pointer-events:none; z-index:-1; opacity:0; animation:nazgul-pass 34s linear infinite; animation-delay:-5s; }
-.nazgul { display:block; width:100%; height:auto; overflow:visible; fill:#050404; filter:drop-shadow(0 0 1.2px rgba(244,122,61,.7)) drop-shadow(0 0 9px rgba(219,90,42,.28)); animation:nazgul-drift 34s linear infinite; animation-delay:-5s; }
-.nazgul-wing { transform-box:view-box; transform-origin:52.5% 52%; animation:nazgul-wingbeat 2.4s ease-in-out infinite; }
-.nazgul-wing-far { fill:#1d1512; animation-delay:-.18s; }
 
 .topbar { height:82px; padding:0 clamp(24px,6vw,92px); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; border-bottom:1px solid #282520; background:rgba(8,8,7,.88); }
 .wordmark { color:#e6ddd0; text-decoration:none; display:flex; align-items:center; gap:13px; font-weight:700; letter-spacing:.18em; font-size:14px; }
@@ -107,7 +103,6 @@ blockquote footer { color:#746d64; font:12px/1.7 Arial,sans-serif; }
   main { background-position:73% 0; background-size:auto 100svh; background-attachment:scroll; }
   .sauron-searchlight { right:23%; top:13.5%; width:95vw; height:20vh; opacity:.26; }
   .topbar { grid-template-columns:1fr auto; height:70px; padding:0 20px; }
-  .nazgul-flight { top:84px; }
   .nav-links { display:none; }
   .status { font-size:12px; }
   .hero { padding:57px 16px 58px; min-height:auto; }
@@ -136,30 +131,7 @@ blockquote footer { color:#746d64; font:12px/1.7 Arial,sans-serif; }
   .site-footer span:last-child { display:none; }
 }
 
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } .nazgul-flight { display:none; } }
-
-/* Sideways travel only, in one linear move, so the speed is the same across
-   the whole pass at every screen width. Height, tilt and size drift separately
-   on the svg, on the same clock. */
-@keyframes nazgul-pass {
-  0% { transform:translate3d(-200px,0,0); opacity:0; }
-  5% { opacity:1; }
-  63% { opacity:1; }
-  70%,100% { transform:translate3d(calc(100vw + 200px),0,0); opacity:0; }
-}
-
-@keyframes nazgul-drift {
-  0% { transform:translateY(16px) rotate(-3deg) scale(.9); }
-  28% { transform:translateY(4px) rotate(2deg) scale(1); }
-  46% { transform:translateY(-4px) rotate(-2deg) scale(.95); }
-  58% { transform:translateY(-6px) rotate(-4deg) scale(.88); }
-  70%,100% { transform:translateY(-10px) rotate(-6deg) scale(.76); }
-}
-
-@keyframes nazgul-wingbeat {
-  0%,100% { transform:rotate(18deg); }
-  42% { transform:scaleY(-.7) rotate(6deg); }
-}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
 @keyframes eye-watch {
   from { opacity:.5; filter:blur(5px); }
