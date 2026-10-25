@@ -105,6 +105,19 @@ export default function Home() {
   return (
     <main>
       <span className="sauron-searchlight" aria-hidden="true" />
+      <div className="nazgul-flight" aria-hidden="true">
+        <svg className="nazgul" viewBox="0 0 240 140" focusable="false">
+          <g className="nazgul-wing nazgul-wing-far">
+            <path d="M134 70 L124 38 L113 20 L62 9 Q77 22 71 32 Q87 35 89 47 Q103 49 111 58 Q123 60 132 74Z" />
+          </g>
+          <path d="M96 80 Q118 70 150 72 Q166 72 174 64 Q186 50 196 44 L214 40 L231 45 L213 50 L205 54 Q194 61 187 72 Q177 88 152 90 Q128 94 100 90 Q70 94 40 104 Q22 110 10 113 Q30 98 60 88Z" />
+          <path d="M199 45 L192 33 L207 42Z M148 88 L157 104 L164 107 L158 100 L155 88Z" />
+          <path d="M133 75 L136 58 Q138 49 143 45 L147 39 L148 47 Q152 51 151 58 L153 73Z M137 60 Q121 60 103 69 Q118 67 127 73Z" />
+          <g className="nazgul-wing nazgul-wing-near">
+            <path d="M128 74 L112 40 L92 21 L28 13 Q51 27 43 40 Q62 44 65 58 Q82 58 91 67 Q108 67 121 81Z" />
+          </g>
+        </svg>
+      </div>
       <nav className="topbar" aria-label="Main navigation">
         <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><RingEyeMark id="mark-top" /><span>ASH NAZG</span></a>
         <div className="nav-links"><a href="#translator">Translator</a><a href="#dictionary">Dictionary</a><a href="#faq">FAQ</a></div>
