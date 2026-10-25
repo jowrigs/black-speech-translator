@@ -13,7 +13,7 @@ main::before { inset:0; background:radial-gradient(circle at 76% 14%,rgba(255,86
 main::after { inset:-18%; background-image:radial-gradient(circle,rgba(242,101,45,.6) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(189,65,26,.34) 0 1px,transparent 1.6px); background-size:113px 137px,173px 191px; background-position:18px 34px,71px 89px; opacity:.3; animation:embers-rise 24s linear infinite; }
 .sauron-searchlight { position:fixed; right:24%; top:13.5%; width:min(72vw,980px); height:26vh; transform:translateY(-50%) rotate(-8deg); transform-origin:100% 50%; background:radial-gradient(ellipse at 100% 50%,rgba(255,132,67,.34),rgba(192,60,20,.12) 24%,transparent 72%); filter:blur(18px); mix-blend-mode:screen; opacity:.32; pointer-events:none; z-index:-1; animation:sauron-search 8.5s ease-in-out infinite alternate; }
 .nazgul-flight { position:fixed; top:98px; left:0; width:clamp(84px,10vw,150px); pointer-events:none; z-index:-1; opacity:0; animation:nazgul-pass 34s linear infinite; animation-delay:-5s; }
-.nazgul { display:block; width:100%; height:auto; overflow:visible; fill:#050404; filter:drop-shadow(0 0 1.2px rgba(244,122,61,.7)) drop-shadow(0 0 9px rgba(219,90,42,.28)); }
+.nazgul { display:block; width:100%; height:auto; overflow:visible; fill:#050404; filter:drop-shadow(0 0 1.2px rgba(244,122,61,.7)) drop-shadow(0 0 9px rgba(219,90,42,.28)); animation:nazgul-drift 34s linear infinite; animation-delay:-5s; }
 .nazgul-wing { transform-box:view-box; transform-origin:52.5% 52%; animation:nazgul-wingbeat 2.4s ease-in-out infinite; }
 .nazgul-wing-far { fill:#1d1512; animation-delay:-.18s; }
 
@@ -138,14 +138,22 @@ blockquote footer { color:#746d64; font:12px/1.7 Arial,sans-serif; }
 
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } .nazgul-flight { display:none; } }
 
+/* Sideways travel only, in one linear move, so the speed is the same across
+   the whole pass at every screen width. Height, tilt and size drift separately
+   on the svg, on the same clock. */
 @keyframes nazgul-pass {
-  0% { transform:translate3d(-200px,16px,0) rotate(-3deg) scale(.9); opacity:0; }
+  0% { transform:translate3d(-200px,0,0); opacity:0; }
   5% { opacity:1; }
-  28% { transform:translate3d(26vw,4px,0) rotate(2deg) scale(1); }
-  46% { transform:translate3d(54vw,-4px,0) rotate(-2deg) scale(.95); }
-  58% { transform:translate3d(72vw,-6px,0) rotate(-4deg) scale(.88); opacity:1; }
-  70% { transform:translate3d(calc(100vw + 200px),-10px,0) rotate(-6deg) scale(.76); opacity:0; }
-  100% { transform:translate3d(calc(100vw + 200px),-10px,0); opacity:0; }
+  63% { opacity:1; }
+  70%,100% { transform:translate3d(calc(100vw + 200px),0,0); opacity:0; }
+}
+
+@keyframes nazgul-drift {
+  0% { transform:translateY(16px) rotate(-3deg) scale(.9); }
+  28% { transform:translateY(4px) rotate(2deg) scale(1); }
+  46% { transform:translateY(-4px) rotate(-2deg) scale(.95); }
+  58% { transform:translateY(-6px) rotate(-4deg) scale(.88); }
+  70%,100% { transform:translateY(-10px) rotate(-6deg) scale(.76); }
 }
 
 @keyframes nazgul-wingbeat {
