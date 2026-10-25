@@ -22,13 +22,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>
-        {children}
-        {/* Cloudflare Web Analytics: counts visits without cookies. */}
-        <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9419bc85235841d3bec6b64dd786c3db"}' />
-      </body>
-    </html>
-  );
+  return <html lang="en"><body>{children}</body></html>;
 }
