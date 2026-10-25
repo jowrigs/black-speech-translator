@@ -15,11 +15,7 @@ main::after { inset:-18%; background-image:radial-gradient(circle,rgba(242,101,4
 
 .topbar { height:82px; padding:0 clamp(24px,6vw,92px); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; border-bottom:1px solid #282520; background:rgba(8,8,7,.88); }
 .wordmark { color:#e6ddd0; text-decoration:none; display:flex; align-items:center; gap:13px; font-weight:700; letter-spacing:.18em; font-size:14px; }
-.flame-mark { width:24px; height:34px; display:inline-block; position:relative; filter:drop-shadow(0 0 8px rgba(219,90,42,.3)); }
-.flame-mark i { position:absolute; display:block; width:9px; border:1px solid var(--ember); border-radius:50% 0 50% 50%; transform:rotate(-32deg); }
-.flame-mark i:nth-child(1) { height:30px; left:7px; top:2px; }
-.flame-mark i:nth-child(2) { height:21px; left:1px; top:11px; }
-.flame-mark i:nth-child(3) { height:16px; left:13px; top:14px; }
+.ring-eye-mark { width:34px; height:34px; display:block; flex:none; }
 .nav-links { display:flex; gap:38px; }
 .nav-links a { color:#7e7971; text-decoration:none; text-transform:uppercase; letter-spacing:.17em; font:600 12px Arial,sans-serif; transition:color .2s ease; }
 .nav-links a:first-child,.nav-links a:hover { color:#d8d0c4; }

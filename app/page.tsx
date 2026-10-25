@@ -63,8 +63,18 @@ function translateText(text: string, direction: Direction) {
   return working.charAt(0).toUpperCase() + working.slice(1);
 }
 
-function FlameMark() {
-  return <span className="flame-mark" aria-hidden="true"><i /><i /><i /></span>;
+function RingEyeMark({ id }: { id: string }) {
+  return (
+    <svg className="ring-eye-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id={`${id}-glow`}><stop offset="0" stopColor="#f47a3d" stopOpacity=".55" /><stop offset="1" stopColor="#db5a2a" stopOpacity="0" /></radialGradient>
+        <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2c46b" /><stop offset=".55" stopColor="#d98a35" /><stop offset="1" stopColor="#9c4a1c" /></linearGradient>
+      </defs>
+      <circle cx="20" cy="20" r="18" fill={`url(#${id}-glow)`} />
+      <circle cx="20" cy="20" r="14" fill="none" stroke={`url(#${id}-gold)`} strokeWidth="3.6" />
+      <path d="M20 9 Q24.2 20 20 31 Q15.8 20 20 9Z" fill="#f47a3d" />
+    </svg>
+  );
 }
 
 export default function Home() {
@@ -96,7 +106,7 @@ export default function Home() {
     <main>
       <span className="sauron-searchlight" aria-hidden="true" />
       <nav className="topbar" aria-label="Main navigation">
-        <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><FlameMark /><span>ASH NAZG</span></a>
+        <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><RingEyeMark id="mark-top" /><span>ASH NAZG</span></a>
         <div className="nav-links"><a href="#translator">Translator</a><a href="#dictionary">Dictionary</a><a href="#faq">FAQ</a></div>
         <span className="status"><b /> Tongue of Mordor</span>
       </nav>
@@ -169,7 +179,7 @@ export default function Home() {
         <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented: formed deterministically, so the same word always returns the same result.</p>
       </section>
 
-      <footer className="site-footer"><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><FlameMark /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
+      <footer className="site-footer"><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><RingEyeMark id="mark-foot" /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
     </main>
   );
 }
