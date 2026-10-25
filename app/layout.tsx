@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://black-speech.solusfive.dev'),
   title: 'Ash Nazg · Black Speech Translator',
-  description: 'Translate the Common Tongue into the dark language of Mordor, then hear it spoken aloud.',
+  description: 'Translate the Common Tongue into the dark language of Mordor and back, built on the Black Speech roots Tolkien actually wrote.',
   icons: { icon: [{ url: '/favicon.png', type: 'image/png', sizes: '32x32' }] },
   openGraph: {
     title: 'Ash Nazg · Black Speech Translator',
