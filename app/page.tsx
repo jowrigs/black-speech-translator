@@ -161,7 +161,7 @@ export default function Home() {
       <nav className="topbar" aria-label="Main navigation">
         <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><RingEyeMark id="mark-top" /><span>ASH NAZG</span></a>
         <div className="nav-links"><a href="#translator">Translator</a><a href="#dictionary">Dictionary</a><a href="#faq">FAQ</a></div>
-        <span className="status"><b /> Tongue of Mordor</span>
+        <span className="status">Tongue of Mordor</span>
       </nav>
 
       <section className="hero" id="translator">

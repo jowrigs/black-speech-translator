@@ -19,8 +19,7 @@ main::after { inset:-18%; background-image:radial-gradient(circle,rgba(242,101,4
 .nav-links { display:flex; gap:38px; }
 .nav-links a { color:#7e7971; text-decoration:none; text-transform:uppercase; letter-spacing:.17em; font:600 12px Arial,sans-serif; transition:color .2s ease; }
 .nav-links a:first-child,.nav-links a:hover { color:#d8d0c4; }
-.status { justify-self:end; color:#777168; font:600 12px Arial,sans-serif; text-transform:uppercase; letter-spacing:.16em; display:flex; align-items:center; gap:9px; }
-.status b { width:5px; height:5px; border-radius:50%; background:var(--ember); box-shadow:0 0 8px var(--ember); }
+.status { justify-self:end; color:#777168; font:600 12px Arial,sans-serif; text-transform:uppercase; letter-spacing:.16em; display:flex; align-items:center; }
 
 .hero { min-height:760px; padding:72px 24px 82px; text-align:center; position:relative; }
 .hero::before,.hero::after { content:''; position:absolute; top:110px; width:23vw; max-width:330px; height:1px; background:linear-gradient(90deg,transparent,#2c2823); }
