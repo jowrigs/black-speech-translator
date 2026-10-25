@@ -35,6 +35,52 @@ const attestedRoots = [
   ['olog', 'troll'], ['ghâsh', 'fire'],
 ] as const;
 
+/* Words with no attested root are invented from the sounds of the attested
+   ones (gh, sh, z, k, th, rz, û), seeded by the English word, so the same word
+   always gives the same result. They used to be the English word plus "ûk",
+   which left the English showing. */
+const ONSETS = ['b','d','g','k','z','r','n','m','l','sh','gh','th','kr','gr','br','dr','sn','thr','sk'];
+const MID_ONSETS = ['b','d','g','k','z','r','n','m','l','sh','gh','th'];
+const VOWELS = ['u','u','u','a','a','a','o','i'];
+const LONG_VOWEL: Record<string, string> = { u: 'û', a: 'â' };
+const MID_CODAS = ['','','','r','z','g','k','sh'];
+const END_CODAS = ['k','g','z','sh','rz','rk','zg','mp','gh','l','n','th','rb','sh','k','z'];
+const ENDINGS = ['ûk','ul','um','ish','at','uk','ûl'];
+const attestedForms = new Set([...Object.values(commonToBlack), ...attestedRoots.map(([root]) => root)].map((w) => w.toLowerCase()));
+const inventedToCommon = new Map<string, string>();
+
+function seededRandom(seed: string) {
+  let h = 2166136261;
+  for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function inventWord(english: string, salt = ''): string {
+  const random = seededRandom(english + salt);
+  const pick = <T,>(items: T[]) => items[Math.floor(random() * items.length)];
+  const syllables = english.length <= 4 ? 1 : english.length <= 8 ? 2 : 3;
+  let word = '';
+  let longUsed = false;
+  for (let i = 0; i < syllables; i++) {
+    const last = i === syllables - 1;
+    const onset = i === 0 ? (random() < 0.18 ? '' : pick(ONSETS)) : pick(MID_ONSETS);
+    let vowel = pick(VOWELS);
+    if (!longUsed && random() < 0.18 && LONG_VOWEL[vowel]) { vowel = LONG_VOWEL[vowel]; longUsed = true; }
+    if (last && syllables > 1 && random() < 0.55) {
+      word += onset + vowel + pick(['t','r','g','k','z','b','sh']) + pick(ENDINGS).replace('û', longUsed ? 'u' : 'û');
+      break;
+    }
+    word += onset + vowel + (last ? pick(END_CODAS) : pick(MID_CODAS));
+  }
+  word = word.replace(/(.)\1\1/g, '$1$1');
+  return attestedForms.has(word) ? inventWord(english, `${salt}*`) : word;
+}
+
 function translateText(text: string, direction: Direction) {
   if (!text.trim()) return '';
   const dictionary = direction === 'common' ? commonToBlack : blackToCommon;
@@ -55,9 +101,16 @@ function translateText(text: string, direction: Direction) {
     const match = part.match(/^__token(\d+)__$/);
     if (match) return protectedWords[Number(match[1])];
     if (!part.trim() || /^[,.!?;:—–-]$/.test(part)) return part;
-    if (direction === 'black') return `[${part}]`;
+    if (direction === 'black') {
+      const known = inventedToCommon.get(part.replace(/[^a-zâûú]/g, ''));
+      return known ?? `[${part}]`;
+    }
     if (/^(the|a|an|to|of|is|are|will|shall|my|our)$/.test(part)) return '';
-    return `${part.replace(/[^a-z']/g, '') || part}ûk`;
+    const clean = part.replace(/[^a-z]/g, '');
+    if (!clean) return part;
+    const invented = inventWord(clean);
+    inventedToCommon.set(invented, clean);
+    return invented;
   }).join('').replace(/\s{2,}/g, ' ').replace(/\s+([,.!?;:])/g, '$1').trim();
 
   return working.charAt(0).toUpperCase() + working.slice(1);
@@ -181,7 +234,7 @@ export default function Home() {
           <details open><summary>What is Black Speech in The Lord of the Rings?</summary><p>Black Speech is the language J.R.R. Tolkien invented for Sauron and his servants in Mordor. Tolkien wrote very little of it: mostly the couplet inscribed on the One Ring, plus a few names like <em>Nazgûl</em> and <em>Lugbúrz</em>.</p></details>
           <details><summary>How do you say “ring” in Black Speech?</summary><p><strong>Nazg.</strong> It appears twice in the One Ring’s inscription and forms half of <em>Nazgûl</em>: ring + wraith.</p></details>
           <details><summary>What does the inscription on the One Ring say?</summary><p className="black-speech">Ash nazg durbatulûk, ash nazg gimbatul, ash nazg thrakatulûk agh burzum-ishi krimpatul</p><p>It is the only full sentence of pure Black Speech Tolkien wrote, describing the Ring’s power to rule, seek out, and bind every other Ring of Power in darkness.</p></details>
-          <details><summary>Is this translator historically accurate?</summary><p>Partly. It uses eighteen real, attested Tolkien roots wherever an English word matches one. Everything else is invented deterministically, so the same word always translates the same way, but it is not official canon.</p></details>
+          <details><summary>Is this translator historically accurate?</summary><p>Partly. It uses eighteen real, attested Tolkien roots wherever an English word matches one. Everything else is invented from the sounds of those real words, deterministically, so the same word always translates the same way, but it is not official canon.</p></details>
           <details><summary>What does “Nazgûl” mean?</summary><p>It combines <em>nazg</em> (ring) and <em>gûl</em> (wraith or spirit): literally “ring-wraith,” Tolkien’s name for Sauron’s nine Ringwraiths.</p></details>
           <details><summary>How much of this is real Black Speech?</summary><p>Tolkien wrote almost none of the language down: the One Ring couplet, a few names such as <em>Lugbúrz</em>, <em>Uruk-hai</em>, and <em>Nazgûl</em>, and a corrupted Isengard war-cry that was not true Black Speech. He made it deliberately unpleasant; when Gandalf speaks it at the Council of Elrond, the Elves recoil. Tolkien reportedly used a fan-gifted goblet engraved with the inscription as an ashtray rather than drink from it.</p></details>
         </div>
@@ -189,7 +242,7 @@ export default function Home() {
           <p>Ash nazg durbatulûk, ash nazg gimbatul,<br />ash nazg thrakatulûk agh burzum-ishi krimpatul</p>
           <footer>The one full sentence Tolkien wrote in pure Black Speech, claiming the power to rule, seek out, and bind every other Ring of Power in darkness.</footer>
         </blockquote>
-        <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented: formed deterministically, so the same word always returns the same result.</p>
+        <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented: built from the sounds of the attested words and formed deterministically, so the same word always returns the same result.</p>
       </section>
 
       <footer className="site-footer"><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><RingEyeMark id="mark-foot" /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>

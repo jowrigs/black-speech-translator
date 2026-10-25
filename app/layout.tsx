@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: 'Ash Nazg · Black Speech Translator',
     description: 'Inscribe your words. Hear the shadows answer.',
     type: 'website',
+    url: 'https://black-speech.solusfive.dev/',
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Ash Nazg Black Speech Translator' }],
   },
   twitter: {
