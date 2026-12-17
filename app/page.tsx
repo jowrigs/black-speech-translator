@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 type Direction = 'common' | 'black';
 
@@ -116,96 +116,143 @@ function translateText(text: string, direction: Direction) {
   return working.charAt(0).toUpperCase() + working.slice(1);
 }
 
-function RingEyeMark({ id }: { id: string }) {
+function EyeMark() {
   return (
-    <svg className="ring-eye-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id={`${id}-glow`}><stop offset="0" stopColor="#f47a3d" stopOpacity=".55" /><stop offset="1" stopColor="#db5a2a" stopOpacity="0" /></radialGradient>
-        <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2c46b" /><stop offset=".55" stopColor="#d98a35" /><stop offset="1" stopColor="#9c4a1c" /></linearGradient>
-      </defs>
-      <circle cx="20" cy="20" r="18" fill={`url(#${id}-glow)`} />
-      <circle cx="20" cy="20" r="14" fill="none" stroke={`url(#${id}-gold)`} strokeWidth="3.6" />
-      <path d="M20 9 Q24.2 20 20 31 Q15.8 20 20 9Z" fill="#f47a3d" />
+    <svg viewBox="0 0 48 36" className="eye-mark" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
+      <path d="M2 18Q24 -7 46 18Q24 43 2 18Z" />
+      <circle cx="24" cy="18" r="10" />
+      <path d="M24 8Q30 18 24 28Q18 18 24 8Z" fill="currentColor" stroke="none"/>
+      <path d="M24 0v5M13 3l2 4M35 3l-2 4M24 31v5M13 33l2-4M35 33l-2-4"/>
+    </svg>
+  );
+}
+
+function LanguageMark({ black }: { black: boolean }) {
+  return black ? <EyeMark /> : (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 21 15 9M6 18l1-7 7-7a4.25 4.25 0 0 1 6 6l-2 2h-5l2.5 2.5-3 3L6 18Z"/>
     </svg>
   );
 }
 
 export default function Home() {
   const [direction, setDirection] = useState<Direction>('common');
-  const [input, setInput] = useState('One ring to rule them all');
+  const [input, setInput] = useState(samples[0]);
   const [copyNotice, setCopyNotice] = useState('');
+  const inputField = useRef<HTMLTextAreaElement>(null);
   const output = useMemo(() => translateText(input, direction), [input, direction]);
+  const inputLabel = direction === 'common' ? 'Common Tongue' : 'Black Speech';
+  const outputLabel = direction === 'common' ? 'Black Speech' : 'Common Tongue';
 
   function swapDirection() {
     setDirection((current) => current === 'common' ? 'black' : 'common');
     setInput(output.replace(/^\[|\]$/g, ''));
+    setCopyNotice('');
   }
 
   async function copyTranslation() {
     try {
-      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(output);
-      setCopyNotice('THE WORDS ARE BOUND');
+      setCopyNotice('The words are bound');
     } catch {
-      setCopyNotice('THE SPELL FAILED');
+      setCopyNotice('Select the text to copy it.');
     }
-    window.setTimeout(() => setCopyNotice(''), 2000);
+    window.setTimeout(() => setCopyNotice(''), 2400);
   }
-
-  const inputLabel = direction === 'common' ? 'Common Tongue' : 'Black Speech';
-  const outputLabel = direction === 'common' ? 'Black Speech' : 'Common Tongue';
 
   return (
     <main>
-      <span className="sauron-searchlight" aria-hidden="true" />
-      <nav className="topbar" aria-label="Main navigation">
-        <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><RingEyeMark id="mark-top" /><span>ASH NAZG</span></a>
-        <div className="nav-links"><a href="#translator">Translator</a><a href="#dictionary">Dictionary</a><a href="#faq">FAQ</a></div>
-        <span className="status">Tongue of Mordor</span>
-      </nav>
+      <section className="hero" id="translator" aria-label="Translator">
+        <div className="landscape" aria-hidden="true">
+          <div className="mordor"><span className="sauron-searchlight" /></div>
+          <div className="embers" />
+        </div>
+        <nav className="topbar" aria-label="Main navigation">
+          <a className="wordmark" href="#translator" aria-label="Ash Nazg home"><EyeMark />Ash Nazg</a>
+          <div className="nav-links">
+            <a href="#translator">Translator</a>
+            <a href="#dictionary">Dictionary</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <a className="inscription-link" href="#lore">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            <span>The Inscription</span>
+          </a>
+        </nav>
 
-      <section className="hero" id="translator">
-        <div className="eyebrow"><span /> THE DARK TONGUE OF MORDOR <span /></div>
-        <h1>Speak, and be <em>heard.</em></h1>
-        <p className="hero-copy">Turn the words of the Free Peoples into the harsh tongue<br className="desktop-break" /> devised in the shadows of Barad-dûr.</p>
+        <header className="masthead">
+          <h1>
+            <span className="title-line">
+              <span>Black</span>{' '}
+              <span className="gold-band" aria-hidden="true">
+                <img src="/one-ring.webp" alt="" width="1120" height="970" draggable="false" fetchPriority="high" />
+              </span>
+              <span>Speech</span>
+            </span>
+            <span className="subtitle">Translator</span>
+          </h1>
+        </header>
 
         <div className="translator-card">
-          <div className="translator-head">
-            <div className="language-label"><span className="language-glyph">C</span><div><small>FROM</small><strong>{inputLabel}</strong></div></div>
-            <button className="swap" onClick={swapDirection} aria-label={`Swap to ${outputLabel} input`} title="Swap languages">⇄</button>
-            <div className="language-label language-label-right"><div><small>INTO</small><strong>{outputLabel}</strong></div><span className="language-glyph black-glyph">M</span></div>
-          </div>
-
-          <div className="translation-grid">
-            <div className="input-panel">
-              <label htmlFor="source-text">INSCRIBE YOUR WORDS</label>
-              <textarea id="source-text" value={input} onChange={(event) => setInput(event.target.value.slice(0, 240))} placeholder="Write in the Common Tongue..." spellCheck="true" />
-              <div className="input-meta"><button onClick={() => setInput('')} disabled={!input}>Clear</button><span>{input.length} / 240</span></div>
+          <div className="input-panel">
+            <div className="language">
+              <label htmlFor="source-text"><LanguageMark black={direction === 'black'} />{inputLabel}</label>
+              <button className="clear" type="button" aria-label="Clear text" title="Clear text" disabled={!input}
+                onClick={() => { setInput(''); setCopyNotice(''); inputField.current?.focus(); }}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
             </div>
-
-            <div className="output-panel" aria-live="polite">
-              <p className="translation">{output || 'The shadows await your words…'}</p>
-              <div className="output-actions">
-                <span className="copy-notice" role="status" aria-live="polite">{copyNotice}</span>
-                <button className="copy" onClick={copyTranslation} disabled={!output} aria-label="Copy translation">Copy</button>
-              </div>
+            <textarea id="source-text" ref={inputField} value={input} maxLength={240} spellCheck={direction === 'common'}
+              onChange={(event) => { setInput(event.target.value); setCopyNotice(''); }}
+              placeholder={direction === 'common' ? 'Write in the Common Tongue…' : 'Write in Black Speech…'} />
+            <div className="panel-base"><span className="counter">{input.length} / 240</span></div>
+          </div>
+          <button className="swap" type="button" onClick={swapDirection} aria-label={`Swap to ${outputLabel} input`} title="Swap languages">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4" /></svg>
+          </button>
+          <div className="output-panel">
+            <div className="language" id="target-language">
+              <LanguageMark black={direction === 'common'} />{outputLabel}
+            </div>
+            <output className="translation" tabIndex={0} htmlFor="source-text" aria-labelledby="target-language" aria-live="polite">
+              {output || <span>The shadows await your words…</span>}
+            </output>
+            <div className="panel-base">
+              <span role="status">{copyNotice}</span>
+              <button type="button" className="copy" onClick={copyTranslation} disabled={!output} aria-label="Copy translation">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {copyNotice === 'The words are bound' ? <path d="m4 12 5 5L20 6"/> :
+                    <><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></>}
+                </svg>
+                Copy
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="samples" aria-label="Example phrases"><span>TRY AN INCANTATION</span>{samples.map((sample) => <button key={sample} onClick={() => { setDirection('common'); setInput(sample); }}>{sample}</button>)}</div>
+        <div className="samples" role="group" aria-label="Example phrases">
+          <span>Try a phrase</span>
+          {samples.map((sample) => (
+            <button type="button" key={sample} onClick={() => { setDirection('common'); setInput(sample); setCopyNotice(''); }}>
+              {sample}
+            </button>
+          ))}
+        </div>
       </section>
 
-      <section className="lore-strip" id="lore">
-        <div><span className="lore-number">I</span><h2>A Fragmentary Tongue</h2><p>Only a small canon vocabulary survives. Unknown words are rendered as atmospheric reconstructions, not presented as Tolkien-authenticated terms.</p></div>
-        <div><span className="lore-number">II</span><h2>Forged for Command</h2><p>Black Speech is agglutinative: roots gather endings into hard, compact orders. This translator preserves known phrases before shaping invented forms.</p></div>
+      <section className="inscription" id="lore" aria-labelledby="verse-title">
+        <h2 id="verse-title">The inscription</h2>
+        <img src="/inscription.svg" alt="The Ring inscription in Tengwar script" width="512" height="144" loading="lazy" />
+        <blockquote>
+          <p>Ash nazg durbatulûk, ash nazg gimbatul,<br />ash nazg thrakatulûk agh burzum-ishi krimpatul.</p>
+          <footer>The words on the One Ring tell of its power to rule the other Rings of Power, find them, and bind them in darkness.</footer>
+        </blockquote>
       </section>
 
       <section className="reference-section" id="dictionary">
         <div className="section-heading">
-          <span>THE WORDS THAT SURVIVE</span>
           <h2>Black Speech Dictionary</h2>
-          <p>Eighteen roots attested in Tolkien’s own writing (mainly the One Ring inscription and a handful of names), with their English meaning.</p>
+          <p>Tolkien left these eighteen roots in the Ring inscription and a handful of names. When a word has no known translation, Ash Nazg invents one using the sounds of Black Speech.</p>
         </div>
         <dl className="root-grid">
           {attestedRoots.map(([root, meaning]) => <div key={root}><dt>{root}</dt><dd>{meaning}</dd></div>)}
@@ -213,26 +260,22 @@ export default function Home() {
       </section>
 
       <section className="reference-section faq-section" id="faq">
-        <div className="section-heading">
-          <span>FROM THE ARCHIVES OF BARAD-DÛR</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
+        <h2>Frequently asked questions</h2>
         <div className="faq-list">
-          <details open><summary>What is Black Speech in The Lord of the Rings?</summary><p>Black Speech is the language J.R.R. Tolkien invented for Sauron and his servants in Mordor. Tolkien wrote very little of it: mostly the couplet inscribed on the One Ring, plus a few names like <em>Nazgûl</em> and <em>Lugbúrz</em>.</p></details>
-          <details><summary>How do you say “ring” in Black Speech?</summary><p><strong>Nazg.</strong> It appears twice in the One Ring’s inscription and forms half of <em>Nazgûl</em>: ring + wraith.</p></details>
-          <details><summary>What does the inscription on the One Ring say?</summary><p className="black-speech">Ash nazg durbatulûk, ash nazg gimbatul, ash nazg thrakatulûk agh burzum-ishi krimpatul</p><p>It is the only full sentence of pure Black Speech Tolkien wrote, describing the Ring’s power to rule, seek out, and bind every other Ring of Power in darkness.</p></details>
-          <details><summary>Is this translator historically accurate?</summary><p>Partly. It uses eighteen real, attested Tolkien roots wherever an English word matches one. Everything else is invented from the sounds of those real words, deterministically, so the same word always translates the same way, but it is not official canon.</p></details>
-          <details><summary>What does “Nazgûl” mean?</summary><p>It combines <em>nazg</em> (ring) and <em>gûl</em> (wraith or spirit): literally “ring-wraith,” Tolkien’s name for Sauron’s nine Ringwraiths.</p></details>
-          <details><summary>How much of this is real Black Speech?</summary><p>Tolkien wrote almost none of the language down: the One Ring couplet, a few names such as <em>Lugbúrz</em>, <em>Uruk-hai</em>, and <em>Nazgûl</em>, and a corrupted Isengard war-cry that was not true Black Speech. He made it deliberately unpleasant; when Gandalf speaks it at the Council of Elrond, the Elves recoil. Tolkien reportedly used a fan-gifted goblet engraved with the inscription as an ashtray rather than drink from it.</p></details>
+          <details open><summary>What is Black Speech in The Lord of the Rings?</summary><p>J.R.R. Tolkien invented Black Speech for Sauron and his servants in Mordor. The words often combine several meanings. In <em>durbatulûk</em>, for instance, the root <em>durb</em> means “rule” and the endings give us “to rule them all.”</p></details>
+          <details><summary>How do you say “ring” in Black Speech?</summary><p><strong>Nazg.</strong> Add <em>ash</em> for “one” and you have <em>ash nazg</em>, the first two words of the Ring inscription.</p></details>
+          <details><summary>What does the inscription on the One Ring say?</summary><p>It describes one Ring’s power to rule, find, bring together, and bind the others in darkness. <a href="#lore">Read the inscription</a> in Black Speech and see the Tengwar lettering.</p></details>
+          <details><summary>Is this translator historically accurate?</summary><p>Only in part. The translator looks for known phrases and individual roots first. It makes up the rest, so the same English word always produces the same form. These invented translations are fan creations.</p></details>
+          <details><summary>What does “Nazgûl” mean?</summary><p>It combines <em>nazg</em> (ring) and <em>gûl</em> (wraith or spirit). Tolkien used the name for Sauron’s nine Ringwraiths.</p></details>
+          <details><summary>How much of the language survives?</summary><p>Tolkien left very little Black Speech in writing. The inscription and names like <em>Lugbúrz</em>, <em>Uruk-hai</em>, and <em>Nazgûl</em> give us much of what we know. The Isengard orcs in <em>The Two Towers</em> also shout a war cry in a debased form of the language.</p><p>At the Council of Elrond, even the Elves recoil when Gandalf recites the inscription. Tolkien reportedly used a goblet engraved with those same words as an ashtray.</p></details>
         </div>
-        <blockquote>
-          <p>Ash nazg durbatulûk, ash nazg gimbatul,<br />ash nazg thrakatulûk agh burzum-ishi krimpatul</p>
-          <footer>The one full sentence Tolkien wrote in pure Black Speech, claiming the power to rule, seek out, and bind every other Ring of Power in darkness.</footer>
-        </blockquote>
-        <p className="canon-note">The eighteen roots above are real and attested. Every other word this translator produces is invented: built from the sounds of the attested words and formed deterministically, so the same word always returns the same result.</p>
       </section>
 
-      <footer className="site-footer"><span>AN UNOFFICIAL FAN-MADE LINGUISTIC TOOL</span><span className="footer-mark"><RingEyeMark id="mark-foot" /></span><span>BUILT WITH REVERENCE FOR THE LEGENDARIUM</span></footer>
+      <footer className="site-footer">
+        <a className="wordmark" href="#translator"><EyeMark />Ash Nazg</a>
+        <span>An unofficial fan-made translator</span>
+        <span><a href="https://commons.wikimedia.org/wiki/File:Unico_Anello.png">Ring by Xander</a> · <a href="https://commons.wikimedia.org/wiki/File:One_Ring_inscription.svg">Inscription by Ssolbergj</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</span>
+      </footer>
     </main>
   );
 }

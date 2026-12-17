@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#ffe4a1"/><stop offset=".15" stop-color="#ff762f"/><stop offset=".4" stop-color="#da4700" stop-opacity=".46"/><stop offset="1" stop-color="#bf3b00" stop-opacity="0"/></radialGradient>
+    <ellipse id="ember" rx="3.7" ry="6" fill="url(#glow)" transform="rotate(28)"/>
+    <g id="dust" fill="#ff9a46">
+      <use href="#ember" x="14" y="40"/><use href="#ember" x="143" y="183"/><use href="#ember" x="281" y="80"/>
+      <circle cx="60" cy="172" r="1"/><circle cx="96" cy="15" r=".75"/><circle cx="189" cy="129" r=".8"/><circle cx="93" cy="140" r=".65"/><circle cx="251" cy="41" r="1"/><circle cx="169" cy="56" r="1.15"/><circle cx="49" cy="80" r=".8"/>
+    </g>
+  </defs>
+  <use href="#dust" transform="translate(25 156) scale(.9)"/>
+  <use href="#dust" transform="translate(221 400) rotate(24)"/>
+  <use href="#dust" transform="translate(402 90) scale(.85)"/>
+  <use href="#dust" transform="translate(443 374) rotate(-22) scale(.75)"/>
+  <use href="#dust" transform="translate(718 275) rotate(-20) scale(.83)"/>
+  <use href="#dust" transform="translate(943 373) rotate(10)"/>
+  <use href="#dust" transform="translate(1111 69) rotate(58) scale(.7)"/>
+  <use href="#dust" transform="translate(22 385) rotate(23) scale(1.25)"/>
+  <use href="#dust" transform="translate(144 664) rotate(-12)" opacity=".5"/>
+  <use href="#dust" transform="translate(990 569) scale(.8)" opacity=".65"/>
+  <use href="#ember" transform="translate(115 395) scale(1.8)"/>
+  <use href="#ember" transform="translate(686 388) scale(1.6)"/>
+  <use href="#ember" transform="translate(1100 269) scale(1.5)"/>
+</svg>
